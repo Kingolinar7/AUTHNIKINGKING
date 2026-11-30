@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111226">
+  <title>Staff Workspace | Campus Portal</title>
+  <link rel="stylesheet" href="../css/portal.css">
+</head>
+<body class="portal-page theme-staff" data-role="staff">
+  <div class="portal-shell">
+    <aside class="sidebar">
+      <a class="brand" href="staff-dashboard.html" aria-label="Campus Portal home">
+        <span class="brand-mark">C</span><span class="brand-name">Campus Portal</span>
+      </a>
+      <p class="sidebar-label">Workspace</p>
+      <nav class="side-nav" id="side-nav" aria-label="Staff navigation"></nav>
+      <div class="sidebar-user">
+        <span>Signed in as</span>
+        <strong id="sidebar-username">Campus staff</strong>
+      </div>
+    </aside>
+    <main class="portal-main">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow" id="role-eyebrow">Staff workspace</p>
+          <h1 id="welcome-heading">Welcome, <span>staff</span></h1>
+        </div>
+        <button class="button button-quiet" type="button" data-action="logout">Sign out <span aria-hidden="true">&rarr;</span></button>
+      </header>
+      <section id="dashboard-content" aria-live="polite"></section>
+    </main>
+  </div>
+  <dialog class="detail-dialog" id="detail-dialog">
+    <button class="dialog-close" type="button" data-action="close-dialog" aria-label="Close dialog">&times;</button>
+    <p class="eyebrow">Campus Portal</p>
+    <h2 id="dialog-title">Details</h2>
+    <p id="dialog-description"></p>
+    <button class="button button-primary" type="button" data-action="close-dialog">Done</button>
+  </dialog>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>initDashboard();</script>
+</body>
+</html>

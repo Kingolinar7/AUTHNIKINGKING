@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111226">
+  <title>Campus Portal | Sign in</title>
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-intro" aria-label="Campus Portal">
+      <a class="brand" href="index.html" aria-label="Campus Portal home">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">Campus Portal</span>
+      </a>
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> One portal. The right access.</p>
+        <h1>Your campus.<br><span>Your space.</span></h1>
+      </div>
+      <p class="login-footnote">Campus access, role based.</p>
+    </section>
+
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="login-card-heading">
+        <h2 id="login-heading">Welcome back</h2>
+        <span class="secure-label"><span></span> Secure sign in</span>
+      </div>
+      <form id="login-form">
+        <label class="field-label" for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" required>
+
+        <label class="field-label password-label" for="password">Password</label>
+        <div class="password-field">
+          <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          <button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">Show</button>
+        </div>
+        <p class="login-message" id="message" role="status" aria-live="polite"></p>
+        <button class="button button-primary login-submit" type="submit">Sign in to your portal <span aria-hidden="true">&rarr;</span></button>
+      </form>
+
+      <div class="demo-section">
+        <div class="divider-label"><span></span><b>Demo access</b><span></span></div>
+        <p>Choose an account to fill in its demo credentials:</p>
+        <div class="demo-accounts">
+          <button class="demo-account" type="button" data-username="admin" data-password="admin123">
+            <strong>Administrator</strong><small>admin / admin123</small>
+          </button>
+          <button class="demo-account" type="button" data-username="staff" data-password="staff123">
+            <strong>Staff</strong><small>staff / staff123</small>
+          </button>
+          <button class="demo-account" type="button" data-username="student" data-password="student123">
+            <strong>Student</strong><small>student / student123</small>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script>
+    const destinations = {
+      admin: "dashboard/admin-dashboard.html",
+      staff: "dashboard/staff-dashboard.html",
+      student: "dashboard/student-dashboard.html"
+    };
+
+    function openDashboard(role) {
+      if (destinations[role]) {
+        window.location.href = destinations[role];
+      }
+    }
+
+    const existingSession = getSession();
+    if (existingSession) {
+      openDashboard(existingSession.role);
+    }
+
+    document.getElementById("password-toggle").addEventListener("click", function () {
+      const password = document.getElementById("password");
+      const showing = password.type === "password";
+      password.type = showing ? "text" : "password";
+      this.textContent = showing ? "Hide" : "Show";
+      this.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    });
+
+    document.querySelectorAll(".demo-account").forEach(function (button) {
+      button.addEventListener("click", function () {
+        document.getElementById("username").value = this.dataset.username;
+        document.getElementById("password").value = this.dataset.password;
+        document.getElementById("message").textContent = "";
+      });
+    });
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const session = login(username, password);
+      const message = document.getElementById("message");
+
+      if (session) {
+        openDashboard(session.role);
+      } else {
+        message.textContent = "That username and password do not match.";
+        document.getElementById("password").select();
+      }
+    });
+  </script>
+</body>
+</html>
